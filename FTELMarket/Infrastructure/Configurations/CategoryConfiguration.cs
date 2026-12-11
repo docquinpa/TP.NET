@@ -14,13 +14,16 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
 
         builder.Property(c => c.Name)
             .IsRequired()
-            .HasMaxLength(100);
+            .HasMaxLength(200);
 
-        builder.HasData(
-            new Category { Id = 1, Name = "PlayStation 5" },
-            new Category { Id = 2, Name = "Nintendo Switch" },
-            new Category { Id = 3, Name = "Xbox Series X" },
-            new Category { Id = 4, Name = "PC" }
-        );
+        // Règle d'unicité sur le nom des catégories
+        builder.HasIndex(c => c.Name)
+            .IsUnique();
+
+        builder.HasMany(c => c.Products)
+            .WithOne(p => p.Category)
+            .HasForeignKey(p => p.CategoryId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

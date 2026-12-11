@@ -32,7 +32,7 @@ public class ProductsController : ControllerBase
                 Stock = p.Stock,
                 CategoryId = p.CategoryId,
                 CreatedAt = p.CreatedAt,
-                CategoryName = p.Category.Name
+                CategoryName = p.Category != null ? p.Category.Name : string.Empty
             })
             .ToListAsync();
 
@@ -55,7 +55,7 @@ public class ProductsController : ControllerBase
                 Stock = p.Stock,
                 CategoryId = p.CategoryId,
                 CreatedAt = p.CreatedAt,
-                CategoryName = p.Category.Name
+                CategoryName = p.Category != null ? p.Category.Name : string.Empty
             })
             .FirstOrDefaultAsync();
 
